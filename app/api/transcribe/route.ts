@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
-import openai from "@/lib/ai";
+import OpenAI from "openai";
+
+const openai = new OpenAI();
 
 /**
  * Handle speech-to-text (STT) transcription requests.
@@ -21,6 +23,7 @@ export async function POST(request: Request) {
     const transcription = await openai.audio.transcriptions.create({
       file: audioFile,
       model: "whisper-1",
+      response_format: "verbose_json",
     });
 
     return NextResponse.json({

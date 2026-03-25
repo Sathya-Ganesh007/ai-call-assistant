@@ -1,23 +1,19 @@
-import { NextResponse } from "next/server";
+import twilio from 'twilio';
 
-export async function POST(request: Request) {
-  try {
-    const data = await request.json();
-    console.log("Incoming call payload:", data);
+export async function POST(req: Request) {
+  const twiml = new twilio.twiml.VoiceResponse();
 
-    // TODO: Process call with AI provider (e.g., Twilio webhook or Vapi)
-    
-    return NextResponse.json({
-      status: "success",
-      message: "Call received and being processed.",
-      timestamp: new Date().toISOString(),
-    });
-  } catch (error) {
-    console.error("Call extraction error:", error);
-    return NextResponse.json({ error: "Failed to process call request" }, { status: 400 });
-  }
-}
+  // Gather speech input
+  const gather = twiml.gather({
+    input: ['speech'],
+    speechTimeout: 'auto',
+    action: '/api/voice',
+    method: 'POST',
+  });
 
-export async function GET() {
-  return NextResponse.json({ message: "Call API is healthy" });
+  gather.say('Hello! How can I assist you today?');
+
+  return new Response(twiml.toString(), {
+    headers: { 'Content-Type': 'text/xml' },
+  });
 }

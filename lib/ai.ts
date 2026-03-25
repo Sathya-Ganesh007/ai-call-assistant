@@ -1,14 +1,11 @@
-// AI Configuration using Vercel AI SDK and OpenAI Provider
-import { createOpenAI } from "@ai-sdk/openai";
+import { createAnthropic } from '@ai-sdk/anthropic';
 
-export const openai = createOpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
+export const anthropic = createAnthropic({
+  apiKey: process.env.ANTHROPIC_API_KEY,
 });
 
 export const aiConfig = {
-  model: openai("gpt-4-turbo"),
-  voice: "alloy", // For TTS-1 if needed
+  model: anthropic('claude-sonnet-4-20250514'),
 };
 
-export default openai;
-
+export default anthropic;
